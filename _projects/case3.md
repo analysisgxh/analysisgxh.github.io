@@ -402,35 +402,7 @@ python3 tools/post/make_movie.py "$R" --vars summary_frames_zoom --fps 15
   温度场演化视频（0 → 316 ms）。
 </div>
 
-### 6.6 速度模与流线分布（Flow Speed &amp; Streamlines, $$ |\boldsymbol{u}| $$，m/s）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/velocity_stream/plt09031.png" title="速度模与流线 plt09031 (t = 315.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/velocity_stream/plt09057.png" title="速度模与流线 plt09057 (t = 315.50 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/velocity_stream/plt09078.png" title="速度模与流线 plt09078 (t = 316.04 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  速度模 <code>|u|</code>（m/s）叠加二维有向流线关键帧对比（<code>315.00 ms</code> / <code>315.50 ms</code> / <code>316.04 ms</code>）：<code>1510 m/s</code> 的 Mach 5 来流跨越头部弓形激波与 60° 舵面激波后显著减速偏转，在箭体底部及两侧舵面背风区形成三处深蓝色低速死水/回流核（<code>|u| &lt; 300 m/s</code>），并在下游发展出蜿蜒非定常尾迹剪切层。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-8">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case3/velocity_stream/plt09078.png' | relative_url }}">
-      <source src="{{ '/assets/video/case3/movie_velocity_stream.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  速度模 <code>|u|</code> 与有向流线动态演化视频（0 → 316 ms）。
-</div>
-
-### 6.7 轴向速度分量与流线分布（Axial Velocity &amp; Streamlines, $$ u_y $$，m/s）
+### 6.6 轴向速度分量与流线分布（Axial Velocity &amp; Streamlines, $$ u_y $$，m/s）
 
 <div class="row">
   <div class="col-sm-4 mt-3 mt-md-0">
