@@ -195,13 +195,13 @@ RUN_DIR="$PWD/results/case4_10km_M1_f60_cpu_20261126_133245"
 
 # 1. 生成 z=0 截面全时段帧图（同时支持纯净流场与 --grids 叠加 AMR 分块线）
 python3 tools/post/make_frames.py "$RUN_DIR" \
-    --vars mach pressure density temperature schlieren \
+    --vars mach pressure density temperature \
     --title "Case4: Mach 1, 10 km, flap 60 deg" \
     --jobs 4 --grids --overwrite
 
 # 2. 按 15 fps 分别合成 MP4 与 GIF 动画
 python3 tools/post/make_movie.py "$RUN_DIR" \
-    --vars mach_grids pressure_grids density_grids temperature_grids schlieren_grids \
+    --vars mach_grids pressure_grids density_grids temperature_grids \
     --fps 15
 ```
 
@@ -336,41 +336,13 @@ python3 tools/post/make_movie.py "$RUN_DIR" \
   静温场演化视频（0 → 300 ms）。
 </div>
 
-#### 4.5 数值纹影（Numerical Schlieren）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case4/schlieren/plt01656.png" title="数值纹影 plt01656 (t = 298.12 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case4/schlieren/plt01661.png" title="数值纹影 plt01661 (t = 299.03 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case4/schlieren/plt01667.png" title="数值纹影 plt01667 (t = 300.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  数值纹影关键帧对比（深色代表强密度梯度），精细刻画 60° 舵面分离剪切层与尾流涡系耗散过程。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-8">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case4/schlieren/plt01667.png' | relative_url }}">
-      <source src="{{ '/assets/video/case4/movie_schlieren.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  数值纹影演化视频（0 → 300 ms）。
-</div>
-
 ---
 
 ### B. 叠加 AMR 自适应网格分块框流场展示（`--grids`）
 
 叠加各层级 `32³` 网格块边界（红/黄/绿线框对应由粗到细的 AMR 层级），直观验证密度梯度判据与固定加密盒对尾流涡街的动态捕获能力：
 
-#### 4.6 马赫数 + AMR 网格（Mach + Grids）
+#### 4.5 马赫数 + AMR 网格（Mach + Grids）
 
 <div class="row">
   <div class="col-sm-4 mt-3 mt-md-0">
@@ -398,7 +370,7 @@ python3 tools/post/make_movie.py "$RUN_DIR" \
   马赫数 + AMR 动态网格重构演化视频（0 → 300 ms）。
 </div>
 
-#### 4.7 压力 + AMR 网格（Pressure + Grids）
+#### 4.6 压力 + AMR 网格（Pressure + Grids）
 
 <div class="row">
   <div class="col-sm-4 mt-3 mt-md-0">
@@ -426,7 +398,7 @@ python3 tools/post/make_movie.py "$RUN_DIR" \
   压力场 + AMR 网格演化视频（0 → 300 ms）。
 </div>
 
-#### 4.8 密度 + AMR 网格（Density + Grids）
+#### 4.7 密度 + AMR 网格（Density + Grids）
 
 <div class="row">
   <div class="col-sm-4 mt-3 mt-md-0">
@@ -454,7 +426,7 @@ python3 tools/post/make_movie.py "$RUN_DIR" \
   密度场 + AMR 网格演化视频（0 → 300 ms）。
 </div>
 
-#### 4.9 温度 + AMR 网格（Temperature + Grids）
+#### 4.8 温度 + AMR 网格（Temperature + Grids）
 
 <div class="row">
   <div class="col-sm-4 mt-3 mt-md-0">
@@ -480,34 +452,6 @@ python3 tools/post/make_movie.py "$RUN_DIR" \
 </div>
 <div class="caption">
   温度场 + AMR 网格演化视频（0 → 300 ms）。
-</div>
-
-#### 4.10 数值纹影 + AMR 网格（Schlieren + Grids）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case4/schlieren_grids/plt01656.png" title="数值纹影+网格 plt01656 (t = 298.12 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case4/schlieren_grids/plt01661.png" title="数值纹影+网格 plt01661 (t = 299.03 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case4/schlieren_grids/plt01667.png" title="数值纹影+网格 plt01667 (t = 300.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  叠加 AMR 网格分块边界的数值纹影关键帧对比：L3 绿色细网格完整包络尾迹强剪切层区域。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-8">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case4/schlieren_grids/plt01667.png' | relative_url }}">
-      <source src="{{ '/assets/video/case4/movie_schlieren_grids.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  数值纹影 + AMR 网格演化视频（0 → 300 ms）。
 </div>
 
 ---

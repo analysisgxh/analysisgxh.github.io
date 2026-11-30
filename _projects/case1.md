@@ -57,7 +57,7 @@ pretty_table: true
   }
 </style>
 
-火箭气动数值模拟项目 **Case 1**（100 km 卡门线高空、Mach 27 极高超声速、60° 气动减速舵面）的物理工况分栏分析、`inputs.used` 核心配置分栏详解及多物理场与数值纹影演化结果。
+火箭气动数值模拟项目 **Case 1**（100 km 卡门线高空、Mach 27 极高超声速、60° 气动减速舵面）的物理工况分栏分析、`inputs.used` 核心配置分栏详解及多物理场演化结果。
 
 ---
 
@@ -184,9 +184,9 @@ pretty_table: true
 
 ---
 
-## 三、算例结果展示（Mach 27 极强激波流场与数值纹影演化）
+## 三、算例结果展示（Mach 27 极强激波流场演化）
 
-以下展示推进至稳态阶段（`plt000185` / `15.25 ms`、`plt000186` / `15.30 ms`、`plt000187` / `15.35 ms`）的马赫数、压力、密度、温度及数值纹影关键帧与全程演化视频：
+以下展示推进至稳态阶段（`plt000185` / `15.25 ms`、`plt000186` / `15.30 ms`、`plt000187` / `15.35 ms`）的马赫数、压力、密度及温度关键帧与全程演化视频：
 
 ### 3.1 马赫数流场（Mach Number）
 
@@ -298,34 +298,6 @@ pretty_table: true
 </div>
 <div class="caption">
   静温场演化视频（0 → 15.35 ms）。
-</div>
-
-### 3.5 数值纹影（Numerical Schlieren）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case1/schlieren/plt000185.png" title="数值纹影 plt000185 (t = 15.25 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case1/schlieren/plt000186.png" title="数值纹影 plt000186 (t = 15.30 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case1/schlieren/plt000187.png" title="数值纹影 plt000187 (t = 15.35 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  数值纹影关键帧对比：清晰显示鼻锥 <code>2 cm</code> 精细加密区内锐利的头部激波，以及舵面斜激波与多级 AMR 网格过渡特征。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-8">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case1/schlieren/plt000187.png' | relative_url }}">
-      <source src="{{ '/assets/video/case1/movie_schlieren.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  数值纹影动态演化视频（0 → 15.35 ms）。
 </div>
 
 <script>

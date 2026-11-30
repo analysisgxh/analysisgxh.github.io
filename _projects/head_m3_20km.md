@@ -285,34 +285,6 @@ pretty_table: true
   静温场演化视频（0 → 9.80 ms）。
 </div>
 
-### 3.4 数值纹影（Numerical Schlieren）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/head_m3_20km/schlieren/plt00576.png" title="数值纹影 plt00576 (t = 9.41 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/head_m3_20km/schlieren/plt00587.png" title="数值纹影 plt00587 (t = 9.61 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/head_m3_20km/schlieren/plt00597.png" title="数值纹影 plt00597 (t = 9.80 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  数值纹影关键帧对比：<code>0.5 cm</code>（L4）与 <code>1 cm</code>（L3）高分辨率网格精细揭示了主脱体弓形激波、激波针前缘对称滑移剪切层、肩部 Prandtl–Meyer 膨胀扇及下游嵌入尾激波系。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-12">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/head_m3_20km/schlieren/plt00597.png' | relative_url }}">
-      <source src="{{ '/assets/video/head_m3_20km/movie_schlieren.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  数值纹影动态演化视频（0 → 9.80 ms）。
-</div>
-
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const videos = Array.from(document.querySelectorAll("video"));

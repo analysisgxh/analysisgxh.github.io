@@ -170,8 +170,7 @@ cns.refine_shock_start   = 2.5e-3
 | 脚本 | 主要用途 |
 | :--- | :--- |
 | `tools/plot_case.py` | 生成算例总览图：马赫数、压力 $$ \log_{10}(p/p_\infty) $$、温度及 $$ C_d $$ 历史曲线 |
-| `tools/post/make_frames.py` | 按时间步批量输出普通流场帧图，可用于合成动画视频 |
-| `tools/post/make_optical.py` | 生成光学（纹影等）风格的流场帧图 |
+| `tools/post/make_frames.py` | 按时间步批量输出流场帧图，可用于合成动画视频 |
 
 生成 Case 5 缩放总览图示例：
 
@@ -304,90 +303,6 @@ python3 tools/plot_case.py results/case5_1km_M03_f60_gpu_success60_full \
 </div>
 <div class="caption">
   温度场演化视频（0 → 1.5 s）。
-</div>
-
-### 7.5 数值纹影（Schlieren，垂直刀口）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case5/schlieren/plt07128.png" title="数值纹影 plt07128 (t = 1460.19 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case5/schlieren/plt07226.png" title="数值纹影 plt07226 (t = 1480.19 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case5/schlieren/plt07323.png" title="数值纹影 plt07323 (t = 1500.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  数值纹影（沿 <i>z</i> 向视线积分，垂直刀口）关键帧对比（从左至右：<code>plt07128</code> / <code>t = 1460.19 ms</code>、<code>plt07226</code> / <code>1480.19 ms</code>、<code>plt07323</code> / <code>1500.00 ms</code>）。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-8">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case5/schlieren/plt07323.png' | relative_url }}">
-      <source src="{{ '/assets/video/case5/movie_schlieren.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  数值纹影动态演化视频。
-</div>
-
-### 7.6 数值阴影（Shadowgraph）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case5/shadowgraph/plt07128.png" title="数值阴影 plt07128 (t = 1460.19 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case5/shadowgraph/plt07226.png" title="数值阴影 plt07226 (t = 1480.19 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case5/shadowgraph/plt07323.png" title="数值阴影 plt07323 (t = 1500.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  数值阴影（密度二阶导数视线积分）关键帧对比（从左至右：<code>plt07128</code> / <code>t = 1460.19 ms</code>、<code>plt07226</code> / <code>1480.19 ms</code>、<code>plt07323</code> / <code>1500.00 ms</code>）。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-8">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case5/shadowgraph/plt07323.png' | relative_url }}">
-      <source src="{{ '/assets/video/case5/movie_shadowgraph.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  数值阴影动态演化视频。
-</div>
-
-### 7.7 数值干涉（Interferogram，无限条纹）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case5/interferogram/plt07128.png" title="数值干涉 plt07128 (t = 1460.19 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case5/interferogram/plt07226.png" title="数值干涉 plt07226 (t = 1480.19 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case5/interferogram/plt07323.png" title="数值干涉 plt07323 (t = 1500.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  数值干涉（无限条纹，&lambda; = 5820 nm 缩放）关键帧对比（从左至右：<code>plt07128</code> / <code>t = 1460.19 ms</code>、<code>plt07226</code> / <code>1480.19 ms</code>、<code>plt07323</code> / <code>1500.00 ms</code>）。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-8">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case5/interferogram/plt07323.png' | relative_url }}">
-      <source src="{{ '/assets/video/case5/movie_interferogram.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  数值干涉动态演化视频。
 </div>
 
 <script>

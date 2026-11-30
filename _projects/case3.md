@@ -57,7 +57,7 @@ pretty_table: true
   }
 </style>
 
-火箭气动数值模拟项目 **Case 3**（30 km 高空、Mach 5 高超声速、60° 气动减速舵面 `case3_30km_M5_f60_gpu_inputs3_full08`）的算例分栏配置、GPU 显存溢出（OOM）单参数诊断调优、后台运行与后处理脚本以及多物理场/光学流场结果展示。
+火箭气动数值模拟项目 **Case 3**（30 km 高空、Mach 5 高超声速、60° 气动减速舵面 `case3_30km_M5_f60_gpu_inputs3_full08`）的算例分栏配置、GPU 显存溢出（OOM）单参数诊断调优、后台运行与后处理脚本以及多物理场结果展示。
 
 ---
 
@@ -234,9 +234,9 @@ R="results/case3_30km_M5_f60_gpu_inputs3_full08"
 # 1. 生成单张缩放总览图（马赫数、无量纲压力、温度 + Cd 曲线）
 python3 tools/plot_case.py "$R" --zoom 0.8 -o "$R/summary_zoom.png"
 
-# 2. 批量生成各物理量与光学流场帧图并导出动画
-python3 tools/post/make_frames.py "$R" --vars mach pressure temperature schlieren --jobs 4
-python3 tools/post/make_movie.py "$R" --vars mach pressure temperature schlieren
+# 2. 批量生成各物理量流场帧图并导出动画
+python3 tools/post/make_frames.py "$R" --vars mach pressure temperature --jobs 4
+python3 tools/post/make_movie.py "$R" --vars mach pressure temperature
 
 # 3. 逐个 plt 时刻批量生成总览帧图（加 --zoom 0.8 生成近场放大版）并合成 15 fps 视频
 OUT="$R/summary_frames_zoom" && mkdir -p "$OUT"
@@ -400,90 +400,6 @@ python3 tools/post/make_movie.py "$R" --vars summary_frames_zoom --fps 15
 </div>
 <div class="caption">
   温度场演化视频（0 → 316 ms）。
-</div>
-
-### 6.6 数值纹影（Schlieren，垂直刀口）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/schlieren/plt09031.png" title="数值纹影 plt09031 (t = 315.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/schlieren/plt09057.png" title="数值纹影 plt09057 (t = 315.50 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/schlieren/plt09078.png" title="数值纹影 plt09078 (t = 316.04 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  数值纹影（沿 <i>z</i> 视线积分，垂直刀口）关键帧对比：直观展示了固定加密盒内（4 cm）锐利的弓形激波/舵面激波/尾迹剪切层，以及盒外粗网格区的波系连续延伸。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-8">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case3/schlieren/plt09078.png' | relative_url }}">
-      <source src="{{ '/assets/video/case3/movie_schlieren.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  数值纹影动态演化视频。
-</div>
-
-### 6.7 数值阴影（Shadowgraph）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/shadowgraph/plt09031.png" title="数值阴影 plt09031 (t = 315.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/shadowgraph/plt09057.png" title="数值阴影 plt09057 (t = 315.50 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/shadowgraph/plt09078.png" title="数值阴影 plt09078 (t = 316.04 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  数值阴影关键帧对比（<code>315.00 ms</code> / <code>315.50 ms</code> / <code>316.04 ms</code>），突出显示激波面密度二阶导数突变位置。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-8">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case3/shadowgraph/plt09078.png' | relative_url }}">
-      <source src="{{ '/assets/video/case3/movie_shadowgraph.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  数值阴影动态演化视频
-</div>
-
-### 6.8 数值干涉（Interferogram，无限条纹）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/interferogram/plt09031.png" title="数值干涉 plt09031 (t = 315.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/interferogram/plt09057.png" title="数值干涉 plt09057 (t = 315.50 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/case3/interferogram/plt09078.png" title="数值干涉 plt09078 (t = 316.04 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  数值干涉（无限条纹，&lambda; = 4662 nm 缩放）关键帧对比（<code>315.00 ms</code> / <code>315.50 ms</code> / <code>316.04 ms</code>），条纹疏密清晰反映激波层与膨胀尾迹内的等视线积分密度梯度。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-8">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case3/interferogram/plt09078.png' | relative_url }}">
-      <source src="{{ '/assets/video/case3/movie_interferogram.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  数值干涉动态演化视频
 </div>
 
 <script>

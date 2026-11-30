@@ -282,34 +282,6 @@ pretty_table: true
   静温场演化视频（0 → 6.00 ms）。
 </div>
 
-### 3.4 数值纹影（Numerical Schlieren）
-
-<div class="row">
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/head_m5_30km/schlieren/plt00517.png" title="数值纹影 plt00517 (t = 5.80 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/head_m5_30km/schlieren/plt00525.png" title="数值纹影 plt00525 (t = 5.90 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-  <div class="col-sm-4 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/head_m5_30km/schlieren/plt00533.png" title="数值纹影 plt00533 (t = 6.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
-  </div>
-</div>
-<div class="caption">
-  数值纹影关键帧对比：<code>head</code> 分区内 <code>1 cm</code> 与 <code>tip</code> 分区内 <code>0.5 cm</code> 细网格锐利刻画出贴体主弓形激波、激波针侧剪切涡卷起及肩部膨胀波系，外侧同时反映出向 <code>2 cm</code> 翼部激波网格的过渡边界。
-</div>
-
-<div class="row justify-content-sm-center mt-3">
-  <div class="col-sm-12">
-    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/head_m5_30km/schlieren/plt00533.png' | relative_url }}">
-      <source src="{{ '/assets/video/head_m5_30km/movie_schlieren.mp4' | relative_url }}" type="video/mp4">
-    </video>
-  </div>
-</div>
-<div class="caption">
-  数值纹影动态演化视频（0 → 6.00 ms）。
-</div>
-
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const videos = Array.from(document.querySelectorAll("video"));
