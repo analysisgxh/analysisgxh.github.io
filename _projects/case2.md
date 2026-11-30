@@ -284,6 +284,62 @@ Case 2 对应再入返回高空段 **60 km、Mach 16** 工况。此时努森数 
   静温场演化视频（0 → 43 ms）。
 </div>
 
+### 3.5 速度流场（Flow Speed, $$ |\boldsymbol{u}| $$，m/s）
+
+<div class="row">
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case2/velocity/plt16894.png" title="速度流场 plt16894 (t = 41.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case2/velocity/plt17447.png" title="速度流场 plt17447 (t = 42.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case2/velocity/plt18001.png" title="速度流场 plt18001 (t = 43.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+</div>
+<div class="caption">
+  速度模 <code>|u|</code>（m/s）分布关键帧对比（<code>41.00 ms</code> / <code>42.00 ms</code> / <code>43.00 ms</code>）：约 <code>5030 m/s</code> 的高超声速自由来流经鼻锥激波减速与肩部加速后冲击 60° 舵面，在箭体底部与舵面背风侧汇聚成锥形低速尾迹核心区（<code>|u| &lt; 800 m/s</code>）。
+</div>
+
+<div class="row justify-content-sm-center mt-3">
+  <div class="col-sm-8">
+    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case2/velocity/plt18001.png' | relative_url }}">
+      <source src="{{ '/assets/video/case2/movie_velocity.mp4' | relative_url }}" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="caption">
+  速度模 <code>|u|</code> 流场演化视频（0 → 43 ms）。
+</div>
+
+### 3.6 轴向速度分量与流线分布（Axial Velocity &amp; Streamlines, $$ u_y $$，m/s）
+
+<div class="row">
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case2/y_velocity_stream/plt16894.png" title="轴向速度与流线 plt16894 (t = 41.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case2/y_velocity_stream/plt17447.png" title="轴向速度与流线 plt17447 (t = 42.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case2/y_velocity_stream/plt18001.png" title="轴向速度与流线 plt18001 (t = 43.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+</div>
+<div class="caption">
+  带方向符号的轴向速度分量 <i>u<sub>y</sub></i>（m/s，沿主流 <code>+y</code> 为正）叠加二维有向流线对比（<code>41.00 ms</code> / <code>42.00 ms</code> / <code>43.00 ms</code>）：流线直观展现跨越鼻锥弓形激波与 60° 舵面斜激波的折转、尾部尾流颈（wake neck）再汇聚，以及舵面背风侧与箭体底部浅蓝色逆流回流泡（<code>u_y &lt; 0</code>）内的旋涡拓扑。
+</div>
+
+<div class="row justify-content-sm-center mt-3">
+  <div class="col-sm-8">
+    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case2/y_velocity_stream/plt18001.png' | relative_url }}">
+      <source src="{{ '/assets/video/case2/movie_y_velocity_stream.mp4' | relative_url }}" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="caption">
+  轴向速度分量 <i>u<sub>y</sub></i> 与流线拓扑动态演化视频（0 → 43 ms）。
+</div>
+
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const videos = Array.from(document.querySelectorAll("video"));
