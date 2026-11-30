@@ -336,13 +336,41 @@ python3 tools/post/make_movie.py "$RUN_DIR" \
   静温场演化视频（0 → 300 ms）。
 </div>
 
+#### 4.5 轴向速度分量与流线分布（Axial Velocity &amp; Streamlines, $$ u_y $$，m/s）
+
+<div class="row">
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case4/y_velocity_stream/plt01656.png" title="轴向速度与流线 plt01656 (t = 298.12 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case4/y_velocity_stream/plt01661.png" title="轴向速度与流线 plt01661 (t = 299.03 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case4/y_velocity_stream/plt01667.png" title="轴向速度与流线 plt01667 (t = 300.00 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+</div>
+<div class="caption">
+  带方向符号的轴向速度分量 <i>u<sub>y</sub></i>（m/s，沿主流 <code>+y</code> 为正、蓝色代表逆向回流）叠加二维流线对比（<code>298.12 ms</code> / <code>299.03 ms</code> / <code>300.00 ms</code>）：跨声速 <code>Ma = 1.0</code> 下 60° 舵面强迎风阻塞向箭体中段上游诱导大尺度侧壁分离回流泡（<code>y ≈ 2–4 m</code>，<code>u_y &lt; 0</code>），并在箭体底部与舵面后方发展出非对称交替脱落的回流涡系（<code>y ≈ 5.8–8.0 m</code>）及尾迹涡街。
+</div>
+
+<div class="row justify-content-sm-center mt-3">
+  <div class="col-sm-8">
+    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case4/y_velocity_stream/plt01667.png' | relative_url }}">
+      <source src="{{ '/assets/video/case4/movie_y_velocity_stream.mp4' | relative_url }}" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="caption">
+  轴向速度分量 <i>u<sub>y</sub></i> 与流线拓扑动态演化视频（0 → 300 ms）。
+</div>
+
 ---
 
 ### B. 叠加 AMR 自适应网格分块框流场展示（`--grids`）
 
 叠加各层级 `32³` 网格块边界（红/黄/绿线框对应由粗到细的 AMR 层级），直观验证密度梯度判据与固定加密盒对尾流涡街的动态捕获能力：
 
-#### 4.5 马赫数 + AMR 网格（Mach + Grids）
+#### 4.6 马赫数 + AMR 网格（Mach + Grids）
 
 <div class="row">
   <div class="col-sm-4 mt-3 mt-md-0">
@@ -370,7 +398,7 @@ python3 tools/post/make_movie.py "$RUN_DIR" \
   马赫数 + AMR 动态网格重构演化视频（0 → 300 ms）。
 </div>
 
-#### 4.6 压力 + AMR 网格（Pressure + Grids）
+#### 4.7 压力 + AMR 网格（Pressure + Grids）
 
 <div class="row">
   <div class="col-sm-4 mt-3 mt-md-0">
@@ -398,7 +426,7 @@ python3 tools/post/make_movie.py "$RUN_DIR" \
   压力场 + AMR 网格演化视频（0 → 300 ms）。
 </div>
 
-#### 4.7 密度 + AMR 网格（Density + Grids）
+#### 4.8 密度 + AMR 网格（Density + Grids）
 
 <div class="row">
   <div class="col-sm-4 mt-3 mt-md-0">
@@ -426,7 +454,7 @@ python3 tools/post/make_movie.py "$RUN_DIR" \
   密度场 + AMR 网格演化视频（0 → 300 ms）。
 </div>
 
-#### 4.8 温度 + AMR 网格（Temperature + Grids）
+#### 4.9 温度 + AMR 网格（Temperature + Grids）
 
 <div class="row">
   <div class="col-sm-4 mt-3 mt-md-0">
