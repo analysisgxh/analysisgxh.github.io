@@ -186,7 +186,7 @@ pretty_table: true
 
 ## 三、算例结果展示（Mach 27 极强激波流场演化）
 
-以下展示推进至稳态阶段（`plt000185` / `15.25 ms`、`plt000186` / `15.30 ms`、`plt000187` / `15.35 ms`）的马赫数、压力、密度及温度关键帧与全程演化视频：
+以下展示推进至稳态阶段（`plt000185` / `15.25 ms`、`plt000186` / `15.30 ms`、`plt000187` / `15.35 ms`）的马赫数、压力、密度、温度及速度关键帧与全程演化视频：
 
 ### 3.1 马赫数流场（Mach Number）
 
@@ -298,6 +298,34 @@ pretty_table: true
 </div>
 <div class="caption">
   静温场演化视频（0 → 15.35 ms）。
+</div>
+
+### 3.5 速度流场（Flow Speed, $$ |\boldsymbol{u}| $$，m/s）
+
+<div class="row">
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case1/velocity/plt000185.png" title="速度流场 plt000185 (t = 15.25 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case1/velocity/plt000186.png" title="速度流场 plt000186 (t = 15.30 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case1/velocity/plt000187.png" title="速度流场 plt000187 (t = 15.35 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+</div>
+<div class="caption">
+  速度模 <code>|u|</code>（m/s）分布关键帧对比（<code>15.25 ms</code> / <code>15.30 ms</code> / <code>15.35 ms</code>）：<code>7560 m/s</code> 自由来流经鼻锥贴体弓形激波剧烈减速后沿箭体肩部重新加速至 <code>5500–6500 m/s</code>，并在 60° 舵面与箭体底部后方形成对称低速尾迹核心区（<code>|u| &lt; 1000 m/s</code>）及高速剪切层。
+</div>
+
+<div class="row justify-content-sm-center mt-3">
+  <div class="col-sm-8">
+    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case1/velocity/plt000187.png' | relative_url }}">
+      <source src="{{ '/assets/video/case1/movie_velocity.mp4' | relative_url }}" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="caption">
+  速度模 <code>|u|</code> 流场演化视频（0 → 15.35 ms）。
 </div>
 
 <script>
