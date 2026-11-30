@@ -186,7 +186,7 @@ pretty_table: true
 
 ## 三、算例结果展示（Mach 27 极强激波流场演化）
 
-以下展示推进至稳态阶段（`plt000185` / `15.25 ms`、`plt000186` / `15.30 ms`、`plt000187` / `15.35 ms`）的马赫数、压力、密度、温度及速度关键帧与全程演化视频：
+以下展示推进至稳态阶段（`plt000185` / `15.25 ms`、`plt000186` / `15.30 ms`、`plt000187` / `15.35 ms`）的马赫数、压力、密度、温度、速度模及轴向速度分量关键帧与全程演化视频：
 
 ### 3.1 马赫数流场（Mach Number）
 
@@ -326,6 +326,34 @@ pretty_table: true
 </div>
 <div class="caption">
   速度模 <code>|u|</code> 流场演化视频（0 → 15.35 ms）。
+</div>
+
+### 3.6 轴向速度分量流场（Axial Velocity, $$ u_y $$，m/s）
+
+<div class="row">
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case1/y_velocity/plt000185.png" title="轴向速度流场 plt000185 (t = 15.25 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case1/y_velocity/plt000186.png" title="轴向速度流场 plt000186 (t = 15.30 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/case1/y_velocity/plt000187.png" title="轴向速度流场 plt000187 (t = 15.35 ms)" class="img-fluid rounded z-depth-1" zoomable=true %}
+  </div>
+</div>
+<div class="caption">
+  带方向符号的轴向速度分量 <i>u<sub>y</sub></i>（m/s，沿主流 <code>+y</code> 为正、红白蓝对称色标）关键帧对比（<code>15.25 ms</code> / <code>15.30 ms</code> / <code>15.35 ms</code>）：白色对应 <code>u_y = 0</code> 滞止/分界线，60° 舵面外缘背风侧与箭体底部近壁区呈现清晰的浅蓝色负向逆流回流区（<code>u_y &lt; 0</code>）。
+</div>
+
+<div class="row justify-content-sm-center mt-3">
+  <div class="col-sm-8">
+    <video class="img-fluid rounded z-depth-1" style="width: 100%;" controls loop muted playsinline preload="none" poster="{{ '/assets/img/case1/y_velocity/plt000187.png' | relative_url }}">
+      <source src="{{ '/assets/video/case1/movie_y_velocity.mp4' | relative_url }}" type="video/mp4">
+    </video>
+  </div>
+</div>
+<div class="caption">
+  轴向速度分量 <i>u<sub>y</sub></i> 与尾迹回流区演化视频（0 → 15.35 ms）。
 </div>
 
 <script>
